@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAGFORYOU</title>
+<style>
+:root {
+--red: #FF3B30;
+--yellow: #FFCC00;
+--black: #000000;
+--white: #FFFFFF;
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+background: var(--black);
+overflow: hidden;
+height: 100vh;
+width: 100vw;
+}
+.splash {
+position: fixed;
+inset: 0;
+background: var(--black);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 1000;
+opacity: 1;
+transition: opacity 0.6s ease-out;
+}
+.splash.hidden {
+opacity: 0;
+pointer-events: none;
+}
+.geo {
+position: absolute;
+border-radius: 2px;
+opacity: 0;
+}
+.geo-red {
+background: var(--red);
+width: clamp(60px, 15vw, 120px);
+height: clamp(60px, 15vw, 120px);
+top: 15%;
+left: 10%;
+animation: geoIn 1.2s 0.2s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+.geo-yellow {
+background: var(--yellow);
+width: clamp(40px, 10vw, 80px);
+height: clamp(40px, 10vw, 80px);
+bottom: 20%;
+right: 15%;
+animation: geoIn 1.2s 0.4s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+.badge {
+width: clamp(80px, 20vw, 150px);
+height: clamp(80px, 20vw, 150px);
+background: var(--red);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transform: scale(0.5);
+animation: badgePop 1s 0.8s forwards cubic-bezier(0.34, 1.56, 0.64, 1);
+margin-bottom: clamp(20px, 5vh, 40px);
+}
+.badge-text {
+color: var(--white);
+font-size: clamp(18px, 4.5vw, 32px);
+font-weight: bold;
+letter-spacing: 1px;
+}
+.text-group {
+text-align: center;
+opacity: 0;
+transform: translateY(30px);
+animation: textUp 1s 1.2s forwards cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title {
+color: var(--white);
+font-size: clamp(24px, 6vw, 48px);
+font-weight: 700;
+margin-bottom: 8px;
+letter-spacing: 0.5px;
+}
+.subtitle {
+color: #AAAAAA;
+font-size: clamp(14px, 3vw, 20px);
+}
+.dots {
+position: absolute;
+bottom: clamp(30px, 8vh, 60px);
+display: flex;
+gap: 8px;
+opacity: 0;
+animation: fadeIn 0.8s 1.6s forwards;
+}
+.dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #444;
+animation: dotPulse 1.6s infinite alternate;
+}
+.dot:nth-child(2) { animation-delay: 0.4s; }
+.dot:nth-child(3) { animation-delay: 0.8s; }
+.skip {
+position: absolute;
+top: clamp(20px, 5vh, 40px);
+right: clamp(20px, 5vw, 40px);
+color: var(--white);
+font-size: clamp(14px, 3.5vw, 16px);
+opacity: 0.7;
+cursor: pointer;
+animation: fadeIn 1s 2s forwards;
+}
+.flash {
+position: fixed;
+inset: 0;
+background: var(--white);
+opacity: 0;
+z-index: 999;
+pointer-events: none;
+}
+.flash.active {
+animation: flash 0.3s forwards;
+}
+.main {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border: none;
+}
+@keyframes geoIn {
+to { opacity: 1; transform: translate(0,0) rotate(0); }
+}
+@keyframes badgePop {
+to { opacity: 1; transform: scale(1); }
+}
+@keyframes textUp {
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+to { opacity: 1; }
+}
+@keyframes dotPulse {
+to { background: var(--white); }
+}
+@keyframes flash {
+0% { opacity: 0; }
+50% { opacity: 1; }
+100% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+<div class="geo geo-red"></div>
+<div class="geo geo-yellow"></div>
+<div class="badge">
+<div class="badge-text">BAG</div>
+</div>
+<div class="text-group">
+<div class="title">BAGFORYOU</div>
+<div class="subtitle">WELCOME</div>
+</div>
+<div class="dots">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+<div class="skip" id="skip">SKIP</div>
+</div>
+<div class="flash" id="flash"></div>
+<iframe class="main" id="main" src="https://18n1d1nv2m.ai-app.pub?v=2" frameborder="0"></iframe>
+<script>
+const splash = document.getElementById('splash');
+const flash = document.getElementById('flash');
+const skip = document.getElementById('skip');
+function end() {
+flash.classList.add('active');
+setTimeout(() => {
+splash.classList.add('hidden');
+}, 200);
+}
+setTimeout(end, 3800);
+skip.addEventListener('click', end);
+</script>
+</body>
+</html>
